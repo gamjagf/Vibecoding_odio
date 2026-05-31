@@ -6,10 +6,9 @@
 
 <title>바이브코딩 오디오 특강</title>
 
-<!-- 카카오톡 공유 미리보기용 -->
 <meta property="og:title" content="바이브코딩 오디오 특강">
 <meta property="og:description" content="코드 암기 대신 논리로 만드는 바이브 코딩 오디오 강의">
-<meta property="og:image" content="vibe_coding_thumbnail.png">
+<meta property="og:image" content="vibe_coding_thumbnail_click.png">
 <meta property="og:type" content="website">
 
 <style>
@@ -44,8 +43,8 @@ body{
   display:block;
 }
 
-/* 이미지 속 '바로가기' 버튼 위에 올리는 투명 클릭 영역 */
-.audio-link{
+/* 이미지 속 '바로가기' 버튼 위 투명 클릭 영역 */
+.start-link{
   position:absolute;
   left:10%;
   bottom:11.3%;
@@ -55,19 +54,25 @@ body{
   background:rgba(255,255,255,0);
   text-decoration:none;
   -webkit-tap-highlight-color:rgba(255,255,255,0.22);
+  cursor:pointer;
 }
 
-.audio-link:focus{
+.start-link:focus{
   outline:3px solid rgba(255,255,255,0.9);
   outline-offset:3px;
 }
 
-/* 하단에 실제 오디오 플레이어도 함께 배치 */
+/* 처음에는 오디오 버튼 숨김 */
 .player{
+  display:none;
   background:#071b0f;
-  padding:18px 16px 22px;
+  padding:18px 16px 24px;
   color:#fff;
   border-top:1px solid rgba(255,255,255,0.12);
+}
+
+.player.show{
+  display:block;
 }
 
 .player h1{
@@ -86,6 +91,12 @@ audio{
   width:100%;
 }
 
+.notice{
+  margin-top:10px;
+  font-size:13px;
+  color:#b7f5c9;
+}
+
 @media (min-width:431px){
   .page{
     margin:18px auto;
@@ -100,24 +111,47 @@ audio{
 <body>
 <main class="page">
 
-  <img src="vibe_coding_thumbnail.png"
+  <img src="vibe_coding_thumbnail_click.png"
        alt="바이브코딩 오디오 특강 대표 이미지"
        class="thumbnail">
 
-  <a class="audio-link"
-     href="vibe_coding_audio.mp3"
-     aria-label="바이브코딩 오디오 바로가기">
+  <a href="#audioPlayer"
+     class="start-link"
+     id="startButton"
+     aria-label="바로가기 버튼을 눌러 오디오 재생 버튼 열기">
   </a>
 
-  <section class="player">
+  <section class="player" id="audioPlayer">
     <h1>🎧 바이브코딩 오디오 특강</h1>
     <p>코드 암기 대신 논리로 만드는 바이브 코딩</p>
-    <audio controls preload="metadata">
-      <source src="vibe_coding_audio.mp3" type="audio/mpeg">
+
+    <audio controls preload="metadata" id="audio">
+      <source src="vibe_coding_audio_click.mp3" type="audio/mpeg">
       브라우저가 오디오 재생을 지원하지 않습니다.
     </audio>
+
+    <div class="notice">위 재생 버튼을 눌러 오디오를 들으세요.</div>
   </section>
 
 </main>
+
+<script>
+const startButton = document.getElementById("startButton");
+const audioPlayer = document.getElementById("audioPlayer");
+
+startButton.addEventListener("click", function(event){
+  event.preventDefault();
+
+  audioPlayer.classList.add("show");
+
+  setTimeout(function(){
+    audioPlayer.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 100);
+});
+</script>
+
 </body>
 </html>
